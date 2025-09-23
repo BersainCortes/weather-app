@@ -1,35 +1,37 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import './index.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+    const date = new Date()
+    let time = date.getHours() + ":" + date.getMinutes()
+    let current_date = date.getDate() + "-" + (date.getMonth()+1)
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    return (
+        <section className=' w-full h-screen flex items-center justify-center'>
+            <div className='w-5/12 rounded-xl bg-white shadow-2xl'>
+                <div className='p-10 flex items-start'>
+                    <div className='w-6/12 text-start'>
+                        <p className='text-3xl font-semibold'>Soleado</p>
+                        <p className='text-6xl font-bold'>36°</p>
+                        <p className='text-3xl font-semibold'>11.9 Km/h</p>
+                    </div>
+                    <div className='w-6/12 text-end'>
+                        <p className='text-3xl font-semibold'>{ time }</p>
+                        <p className='text-3xl font-semibold'>{ current_date }</p>
+                    </div>
+                </div>
+                <div className='px-10 py-5 flex items-center gap-2'>
+                    <div>Lun</div>
+                    <div>Mar</div>
+                    <div>Mie</div>
+                    <div>Jue</div>
+                    <div>Vie</div>
+                    <div>Sab</div>
+                    <div>Dom</div>
+                </div>
+            </div>
+        </section>
+    )
 }
 
 export default App
