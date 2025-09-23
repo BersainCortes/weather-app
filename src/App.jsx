@@ -15,6 +15,8 @@ function App() {
     let lat = 0
     let lon = 0
 
+    let url = 'https://api.open-meteo.com/v1/forecast?latitude='+ lat +'&longitude='+ lon +'&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m'
+
     useEffect(() => {
         if ("geolocation" in navigator) {
             navigator.permissions.query({ name: "geolocation" }).then((result) => {
