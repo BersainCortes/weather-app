@@ -12,18 +12,26 @@ function App() {
     const [support, setSupport] = useState(true)
     const [modal, setModal] = useState(true)
 
+    let lat = 0
+    let lon = 0
+
     useEffect(() => {
         if ("geolocation" in navigator) {
             navigator.permissions.query({ name: "geolocation" }).then((result) => {
                 if (result.state === "granted") {
                     navigator.geolocation.getCurrentPosition((position) => {
-                        const lat = position.coords.latitude
-                        const lon = position.coords.longitude
+                        lat = position.coords.latitude
+                        lon = position.coords.longitude
+
+                        console.log(lat);
+                        console.log(lon);
+                        
                     })
                 } else if (result.state === "denied" || result.state === "prompt") {
                     setModal(false)
                 }
             })
+
         } else {
             setSupport(false)
         }
@@ -37,7 +45,7 @@ function App() {
         ) : !modal ? (
             <div className='bg-gray-100 flex flex-col items-center justify-center w-full h-screen'>
                 <p className='text-gray-600'>Por favor, da clic en "Permitir" para que podamos acceder a tu ubicación y mostrar el clima local.</p>
-                <button onClick={() => { window.location.reload() }} className='px-3 py-2 mt-2 bg-blue-600 text-white cursor-pointer rounded flex items-center gap-2 shadow'>
+                <button onClick={() => { window.location.reload }} className='px-3 py-2 mt-2 bg-blue-600 text-white cursor-pointer rounded flex items-center gap-2 shadow'>
                     <FiCheck></FiCheck> Listo
                 </button>
             </div>
@@ -72,7 +80,7 @@ function App() {
                     </div >
 
                     <div className='mt-10'>
-                        <a href="https://github.com/BersainCortes/weather-app.git" target='_blank' className='rounded text-white font-semibold bg-gray-950 px-3 py-2 flex items-center w-fit gap-2'>
+                        <a href="https://github.com/BersainCortes/weather-app.git" className='rounded text-white font-semibold bg-gray-950 px-3 py-2 flex items-center w-fit gap-2'>
                             <FiGithub></FiGithub> GitHub
                         </a>
                     </div>
@@ -83,3 +91,4 @@ function App() {
 }
 
 export default App
+
