@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@font-face {
+    font-family: nunito;
+    src: url("./assets/fonts/Nunito-Regular.ttf");
+}
+
+@theme {
+    --font-nunito: "nunito", sans-serif;
+}

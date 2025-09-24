@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { FiWind, FiSun, FiGithub, FiCheck } from "react-icons/fi";
-import { WiDaySunny, WiDaySunnyOvercast, WiCloud, WiFog, WiSprinkle, WiShowers, WiRain, WiRainMix, WiSnow, WiSnowflakeCold, WiSleet, WiHail, WiThunderstorm } from "react-icons/wi";
+import { FaDroplet, FaCloudSunRain, FaTemperatureHigh } from "react-icons/fa6";
+import { WiDaySunny, WiHumidity, WiDaySunnyOvercast, WiCloud, WiFog, WiSprinkle, WiShowers, WiRain, WiRainMix, WiSnow, WiSnowflakeCold, WiSleet, WiHail, WiThunderstorm } from "react-icons/wi";
 import './index.css'
 import axios from 'axios';
 
@@ -19,6 +20,9 @@ function App() {
     const [temp, setTemp] = useState(0)
     const [wind, setWind] = useState(0)
     const [wcode, setWcode] = useState(0)
+    const [humidity, setHumidity] = useState(0)
+    const [probability, setProbability] = useState(0)
+    const [atemp, setAtemp] = useState(0)
 
     const weatherDictionary = {
         0: { desc: "Despejado", icon: <WiDaySunny /> },
@@ -59,12 +63,15 @@ function App() {
                         lat = position.coords.latitude
                         lon = position.coords.longitude
 
-                        axios.get('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weathercode,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m')
+                        axios.get('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,relative_humidity_2m,weathercode,precipitation_probability,apparent_temperature,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m')
                             .then((response) => {
                                 console.log(response.data);
                                 setTemp(response.data.current.temperature_2m)
                                 setWind(response.data.current.wind_speed_10m)
                                 setWcode(response.data.current.weathercode)
+                                setHumidity(response.data.current.relative_humidity_2m)
+                                setProbability(response.data.current.precipitation_probability)
+                                setAtemp(response.data.current.apparent_temperature)
                             }).catch((error) => {
                                 console.log(error);
 
@@ -86,7 +93,7 @@ function App() {
 
     return (
         !support ? (
-            <div className='bg-gray-100 flex items-center justify-center w-full h-screen'>
+            <div className='flex items-center justify-center w-full h-screen'>
                 <p className='text-gray-600'>Lo sentimos, tu navegador no puede acceder a tu ubicación.</p>
             </div>
         ) : !modal ? (
@@ -97,42 +104,64 @@ function App() {
                 </button>
             </div>
         ) : (
-            <section className=' w-full h-screen flex items-center justify-center bg-gray-100'>
-                <div className='w-5/12'>
-                    <div className='w-full rounded-xl bg-white shadow-2xl'>
-                        <div className='p-10 flex items-start'>
-                            <div className='w-6/12 text-start'>
-                                <p className='text-6xl font-bold mt-2'>{temp}°</p>
-                                <p className='text-xl font-light text-gray-800 flex items-center gap-2'>
-                                    <span className='text-5xl'>{ weatherDictionary[wcode].icon }</span> { weatherDictionary[wcode].desc }
-                                </p >
-                                <p className='text-3xl font-light text-gray-800 mt-2 flex items-center gap-2'>
-                                    <FiWind></FiWind> {wind} km/h
-                                </p>
-                            </div >
-                            <div className='w-6/12 text-end'>
-                                {/* <p className='text-3xl font-light text-gray-800'>{time}</p> */}
-                                <p className='text-3xl font-light text-gray-800 mt-2'>{current_date}</p>
-                            </div>
-                        </div >
-                        <div className='bg-blue-600/50 rounded-b-xl px-10 py-5 flex items-center justify-between font-semibold'>
-                            <div>Lun</div>
-                            <div>Mar</div>
-                            <div>Mie</div>
-                            <div>Jue</div>
-                            <div>Vie</div>
-                            <div>Sab</div>
-                            <div>Dom</div>
+            <section className="w-full h-screen flex items-center justify-center bg-gradient-to-br from-sky-900 via-stone-900 to-stone-950 p-6">
+                <div className="w-11/12 md:w-7/12 lg:w-5/12">
+                    {/* Bloque principal */}
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <p className="text-xl md:text-2xl font-light text-gray-300">{current_date}</p>
+                            <h1 className="font-bold text-7xl md:text-8xl text-white drop-shadow-lg">{temp}°</h1>
+                            <p className="text-2xl md:text-3xl font-light text-gray-200 flex items-center gap-3 mt-2">
+                                <span className="text-4xl">{weatherDictionary[wcode].icon}</span>
+                                {weatherDictionary[wcode].desc}
+                            </p>
                         </div>
-                    </div >
+                    </div>
 
-                    <div className='mt-10'>
-                        <a href="https://github.com/BersainCortes/weather-app.git" className='rounded text-white font-semibold bg-gray-950 px-3 py-2 flex items-center w-fit gap-2'>
-                            <FiGithub></FiGithub> GitHub
+                    {/* Más información */}
+                    <div className="bg-white/10 backdrop-blur-md mt-10 rounded-3xl p-6 shadow-xl">
+                        <h2 className="font-semibold text-white text-2xl md:text-3xl border-b border-white/20 pb-3">
+                            Más información
+                        </h2>
+                        <div className="grid grid-cols-2 gap-6 mt-6 text-white">
+                            <div>
+                                <p className="text-lg flex items-center gap-2 text-gray-300">
+                                    <FiWind /> Viento
+                                </p>
+                                <p className="font-bold text-2xl">{wind} km/h</p>
+                            </div>
+                            <div>
+                                <p className="text-lg flex items-center gap-2 text-gray-300">
+                                    <FaDroplet /> Humedad
+                                </p>
+                                <p className="font-bold text-2xl">{humidity}%</p>
+                            </div>
+                            <div>
+                                <p className="text-lg flex items-center gap-2 text-gray-300">
+                                    <FaCloudSunRain /> Probabilidad
+                                </p>
+                                <p className="font-bold text-2xl">{probability}%</p>
+                            </div>
+                            <div>
+                                <p className="text-lg flex items-center gap-2 text-gray-300">
+                                    <FaTemperatureHigh /> Sensación térmica
+                                </p>
+                                <p className="font-bold text-2xl">{atemp}°</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Botón GitHub */}
+                    <div className="mt-10">
+                        <a
+                            href="https://github.com/BersainCortes/weather-app.git"
+                            className="rounded-lg text-white font-semibold bg-black/40 hover:bg-black/60 transition px-4 py-3 flex items-center w-fit gap-3 shadow-md backdrop-blur-md"
+                        >
+                            <FiGithub className="text-2xl" /> GitHub
                         </a>
                     </div>
-                </div >
-            </section >
+                </div>
+            </section>
         )
     )
 }
